@@ -1,0 +1,69 @@
+/* Twin Tails page shell: a deep indigo room around the canvas stage,
+   nothing loaded from anywhere but this folder. */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(1100px 520px at 50% -8%, #4a4e8f 0%, rgba(74, 78, 143, 0) 62%),
+    linear-gradient(180deg, #23254d 0%, #191b3a 100%);
+  color: #e6e9ff;
+  display: grid;
+  place-items: center;
+  padding: 18px 14px 10px;
+}
+
+.stage-wrap {
+  width: min(1280px, 100%);
+}
+
+#stage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 720;
+  border-radius: 22px;
+  box-shadow:
+    0 24px 60px rgba(6, 8, 30, 0.55),
+    0 4px 14px rgba(6, 8, 30, 0.4);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Screenshot staging (?shot=...): the stage fills the frame exactly. */
+body.shot {
+  padding: 0;
+  display: block;
+}
+
+body.shot .stage-wrap {
+  width: 100%;
+}
+
+body.shot #stage {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.shot .hint-line {
+  display: none;
+}
+
+.hint-line {
+  margin: 12px 4px 4px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #aab1e6;
+}
